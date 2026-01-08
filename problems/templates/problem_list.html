@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Problem List</title>
+</head>
+<body>
+    <h1>LeetCode Problems</h1>
+    <ul>
+        {% for problem in problems %}
+            <li><a href="{% url 'problem_detail' problem.id %}">{{ problem.title }}</a> - {{ problem.difficulty }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

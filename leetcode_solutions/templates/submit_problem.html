@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Submit Problem</title>
+    <style>label{display:block;margin-top:8px;}textarea{width:100%;height:120px}</style>
+</head>
+<body>
+    <h1>Submit a Coding Problem</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if submitted %}
+        <h2>Result</h2>
+        <p><strong>Title:</strong> {{ submitted.title }}</p>
+        <p><strong>Solved:</strong> {{ submitted.solved }}</p>
+        <h3>Solution</h3>
+        <pre>{{ submitted.solution_text }}</pre>
+    {% endif %}
+
+</body>
+</html>
